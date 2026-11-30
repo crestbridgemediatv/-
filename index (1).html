@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="CREST BRIDGE NEWS TV — Trusted news and reliable information from Nigeria and around the world.">
+<meta name="theme-color" content="#080b0a">
+<title>CREST BRIDGE NEWS TV | Inform • Educate • Empower</title>
+<style>
+:root{--green:#008f45;--dark:#080b0a;--dark2:#111715;--white:#fff;--silver:#c0c6cc}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#f4f6f5;color:#17201b;font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.topbar{background:var(--dark);color:var(--silver);padding:8px 5%;font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{background:#fff;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:54px;height:54px;background:var(--green);color:#fff;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:19px;border:3px solid #d6e7dd}
+.brand h1{font-size:21px;line-height:1.2;letter-spacing:.5px;color:var(--dark)}
+.brand p{font-size:10px;color:var(--green);font-weight:bold;letter-spacing:2px}
+.header-tagline{font-size:12px;color:#65716a;font-weight:bold}
+nav{background:var(--dark);color:#fff;padding:0 5%;display:flex;gap:24px;overflow-x:auto;white-space:nowrap}
+nav a{padding:15px 0;font-size:13px;font-weight:bold}
+nav a:hover{color:#35d17e}
+.breaking{background:var(--green);color:#fff;display:flex;align-items:center;overflow:hidden;min-height:43px}
+.breaking strong{background:#075c31;padding:11px 18px;white-space:nowrap;font-size:12px}
+.breaking marquee{font-size:13px;padding:8px}
+.container{width:90%;max-width:1200px;margin:30px auto}
+.section-title{display:flex;align-items:center;justify-content:space-between;border-left:5px solid var(--green);padding-left:12px;margin-bottom:18px;gap:10px}
+.section-title h2{font-size:20px;color:var(--dark)}
+.section-title span{font-size:11px;color:var(--green);font-weight:bold;letter-spacing:1px}
+.hero{min-height:390px;border-radius:12px;overflow:hidden;position:relative;background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.15)),url('https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1500&q=85') center/cover;color:#fff;display:flex;align-items:end;padding:38px}
+.hero-content{max-width:650px}
+.tag{display:inline-block;background:var(--green);color:#fff;font-size:10px;font-weight:bold;padding:6px 10px;border-radius:3px;margin-bottom:12px}
+.hero h2{font-size:clamp(27px,5vw,44px);line-height:1.15;margin-bottom:12px}
+.hero p{color:#e0e7e2;font-size:14px}
+.read-more{display:inline-block;margin-top:20px;background:#fff;color:var(--green);padding:10px 18px;border-radius:4px;font-size:12px;font-weight:bold}
+.board{background:var(--dark);color:#fff;padding:24px;border-radius:10px;margin-bottom:30px}
+.board-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.board-heading h2{font-size:19px}
+.live{color:#63e69b;font-size:11px;font-weight:bold}
+.live:before{content:"";display:inline-block;width:8px;height:8px;background:#35d17e;border-radius:50%;margin-right:7px}
+.sponsor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.sponsor{background:#18211d;border:1px solid #34443b;border-radius:8px;padding:20px;text-align:center}
+.placeholder{background:#26342d;color:#d4e5da;min-height:75px;display:grid;place-items:center;font-size:20px;font-weight:bold;border-radius:5px;margin-bottom:12px}
+.sponsor h3{font-size:15px}
+.sponsor p{color:#a5b0aa;font-size:12px;margin:5px 0 12px}
+.sponsor a,.video-box a{display:inline-block;background:var(--green);padding:8px 14px;border-radius:4px;font-size:11px;font-weight:bold}
+.announcement{background:#fff;border-left:4px solid var(--green);color:#18211d;padding:15px;border-radius:5px;margin-top:12px}
+.announcement small{color:var(--green);font-weight:bold;font-size:10px}
+.announcement h3{font-size:15px;margin:5px 0}
+.announcement p{font-size:12px;color:#68736c}
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.news-card{background:#fff;border-radius:9px;overflow:hidden;box-shadow:0 3px 14px rgba(0,0,0,.05)}
+.news-image{height:180px;background:linear-gradient(135deg,#dce9e0,#a9c5b3);display:grid;place-items:center;color:#35664a;font-weight:bold}
+.news-content{padding:17px}
+.news-content small{color:var(--green);font-weight:bold;font-size:10px}
+.news-content h3{font-size:16px;margin:7px 0;line-height:1.4}
+.news-content p{color:#69756e;font-size:12px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.category{background:var(--dark2);color:#fff;padding:22px 12px;text-align:center;border-radius:7px;font-weight:bold;font-size:13px;border-bottom:3px solid var(--green)}
+.video-box{background:var(--dark);color:#fff;text-align:center;padding:55px 20px;border-radius:10px}
+.video-box h2{font-size:24px}
+.video-box p{color:var(--silver);margin:10px 0;font-size:13px}
+.video-box a{margin-top:10px;padding:11px 20px;font-size:12px}
+.about{background:#fff;padding:28px;border-radius:9px}
+.about p{color:#65716a;font-size:14px}
+footer{background:var(--dark);color:#fff;padding:38px 5% 20px;margin-top:45px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px;max-width:1200px;margin:auto}
+footer h3{margin-bottom:12px}
+footer p,footer a{color:var(--silver);font-size:12px}
+footer a{display:block;margin:7px 0}
+footer a:hover{color:#50d88b}
+.copyright{text-align:center;border-top:1px solid #28332d;margin-top:30px;padding-top:18px;color:#9aa69e;font-size:11px}
+@media(max-width:750px){.sponsor-grid,.news-grid{grid-template-columns:1fr 1fr}.categories{grid-template-columns:1fr 1fr}.footer-grid{grid-template-columns:1fr 1fr}.hero{min-height:340px;padding:23px}}
+@media(max-width:480px){.sponsor-grid,.news-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}.header-tagline{display:none}.brand h1{font-size:17px}.container{width:92%}}
+</style>
+</head>
+<body>
+<div class="topbar"><span>NIGERIA • AFRICA • THE WORLD</span><span>INFORM • EDUCATE • EMPOWER</span></div>
+<header>
+  <div class="brand"><div class="brand-mark">CB</div><div><h1>CREST BRIDGE</h1><p>NEWS TV</p></div></div>
+  <div class="header-tagline">TRUSTED NEWS. RELIABLE INFORMATION.</div>
+</header>
+<nav>
+  <a href="#home">HOME</a><a href="#breaking">BREAKING NEWS</a><a href="#politics">POLITICS</a><a href="#business">BUSINESS</a><a href="#sports">SPORTS</a><a href="#technology">TECHNOLOGY</a><a href="#entertainment">ENTERTAINMENT</a><a href="#videos">VIDEOS</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a>
+</nav>
+<div class="breaking" id="breaking"><strong>BREAKING NEWS</strong><marquee scrollamount="5">Welcome to CREST BRIDGE NEWS TV — Trusted News. Reliable Information. Your source for Nigerian and global news.</marquee></div>
+
+<main id="home">
+<section class="container">
+  <div class="hero"><div class="hero-content"><span class="tag">WELCOME TO CREST BRIDGE NEWS TV</span><h2>News That Matters. Truth That Connects.</h2><p>Bringing you news, information and stories from Nigeria and around the world.</p><a class="read-more" href="#latest">EXPLORE THE NEWS</a></div></div>
+</section>
+
+<section class="container" id="sponsors">
+  <div class="board">
+    <div class="board-heading"><h2>Our Sponsors &amp; Advertisers</h2><span class="live">SPONSOR BOARD</span></div>
+    <p style="color:#a5b0aa;font-size:12px;margin-bottom:18px">Discover products, services and brands supporting CREST BRIDGE NEWS TV.</p>
+    <div class="sponsor-grid">
+      <div class="sponsor"><div class="placeholder">YOUR BRAND</div><h3>Advertise With Us</h3><p>Put your business in front of our audience.</p><a href="#contact">BOOK AD SPACE</a></div>
+      <div class="sponsor"><div class="placeholder">YOUR BRAND</div><h3>Become a Sponsor</h3><p>Partner with CREST BRIDGE NEWS TV.</p><a href="#contact">PARTNER WITH US</a></div>
+      <div class="sponsor"><div class="placeholder">YOUR BRAND</div><h3>Promote Your Product</h3><p>Showcase your products and services.</p><a href="#contact">CONTACT US</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="container" id="announcements">
+  <div class="section-title"><h2>Live Announcement Board</h2><span>OFFICIAL UPDATES</span></div>
+  <div class="announcement"><small>CREST BRIDGE NEWS TV • OFFICIAL</small><h3>Welcome to CREST BRIDGE NEWS TV</h3><p>Our digital news platform is being developed to deliver trusted news and reliable information.</p></div>
+  <div class="announcement"><small>BUSINESS &amp; PARTNERSHIPS</small><h3>Advertising and Sponsorship Opportunities</h3><p>Businesses and organizations can contact our team to discuss advertising and partnership opportunities.</p></div>
+</section>
+
+<section class="container" id="latest">
+  <div class="section-title"><h2>Latest News</h2><span>TOP STORIES</span></div>
+  <div class="news-grid">
+    <article class="news-card"><div class="news-image">NEWS IMAGE</div><div class="news-content"><small>POLITICS</small><h3>Latest Political Headlines</h3><p>Verified political reports and developments will appear here when published.</p></div></article>
+    <article class="news-card"><div class="news-image">NEWS IMAGE</div><div class="news-content"><small>BUSINESS &amp; ECONOMY</small><h3>Business and Economic Updates</h3><p>Important business and economic developments from Nigeria and beyond.</p></div></article>
+    <article class="news-card"><div class="news-image">NEWS IMAGE</div><div class="news-content"><small>INTERNATIONAL</small><h3>Global News and Developments</h3><p>International stories and events that matter to our readers.</p></div></article>
+  </div>
+</section>
+
+<section class="container" id="categories">
+  <div class="section-title"><h2>Explore Our News Categories</h2><span>STAY INFORMED</span></div>
+  <div class="categories">
+    <a class="category" id="politics" href="#latest">POLITICS</a>
+    <a class="category" id="business" href="#latest">BUSINESS &amp; ECONOMY</a>
+    <a class="category" id="sports" href="#latest">SPORTS</a>
+    <a class="category" id="technology" href="#latest">TECHNOLOGY</a>
+    <a class="category" id="entertainment" href="#latest">ENTERTAINMENT</a>
+    <a class="category" href="#latest">INTERNATIONAL</a>
+    <a class="category" href="#latest">LIFESTYLE</a>
+    <a class="category" href="#videos">VIDEO NEWS</a>
+  </div>
+</section>
+
+<section class="container" id="videos">
+  <div class="video-box"><h2>CREST BRIDGE NEWS TV</h2><p>Watch reports, interviews, special coverage and video updates.</p><a href="https://www.youtube.com/" target="_blank" rel="noopener">VISIT OUR YOUTUBE CHANNEL</a></div>
+</section>
+
+<section class="container" id="about">
+  <div class="section-title"><h2>About CREST BRIDGE</h2><span>OUR MISSION</span></div>
+  <div class="about"><p><strong>CREST BRIDGE NEWS TV</strong> is a Nigerian-focused digital news platform with an international outlook. Our mission is to inform, educate and empower audiences through timely, accurate and responsible journalism. We aim to cover breaking news, politics, business, sports, technology, entertainment and important global developments. We are committed to credibility, fairness and public interest.</p></div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="footer-grid">
+    <div><h3>CREST BRIDGE NEWS TV</h3><p>Trusted News. Reliable Information.</p><p style="margin-top:10px">INFORM • EDUCATE • EMPOWER</p></div>
+    <div><h3>Explore</h3><a href="#latest">Latest News</a><a href="#sponsors">Advertise With Us</a><a href="#announcements">Announcements</a><a href="#about">About Us</a></div>
+    <div><h3>Contact &amp; Social</h3><a href="mailto:info@crestbridge.com">Email our team</a><a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a></div>
+  </div>
+  <div class="copyright">© <span id="year"></span> CREST BRIDGE NEWS TV. All rights reserved.</div>
+</footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>
