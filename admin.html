@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080b12">
+  <title>Admin Command Centre | OJ SAMUEL MG</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="icon" type="image/png" href="./oj-samuel-mg-logo.png">
+  <style>
+    .admin-hero{padding:34px 0 18px;background:radial-gradient(ellipse at 85% 15%,#287bff25,transparent 42%)}
+    .admin-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;padding:18px 0 45px}
+    .admin-side{align-self:start;position:sticky;top:88px}.admin-side h3{font:700 12px 'Space Grotesk';color:var(--muted);letter-spacing:1.5px;padding:0 10px}
+    .admin-side a{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:8px;color:var(--muted);font-size:13px}
+    .admin-side a:hover,.admin-side a.active{background:#1b2b45;color:#fff}
+    .admin-main{min-width:0}.admin-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+    .admin-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+    .admin-kpi{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:16px}.admin-kpi small{color:var(--muted)}.admin-kpi strong{display:block;font:700 26px 'Space Grotesk';margin:7px 0}.admin-kpi em{font-style:normal;color:#7ce1b9;font-size:11px}
+    .admin-section{margin:18px 0;scroll-margin-top:90px}.admin-section h2{font:700 21px 'Space Grotesk';margin:0 0 12px}.admin-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .admin-module{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:16px;min-width:0}.admin-module h3{font:700 15px 'Space Grotesk';margin:8px 0}.admin-module p{font-size:12px;line-height:1.6;color:var(--muted);min-height:38px}.admin-icon{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,#1c3b68,#553a8c);font-size:17px}
+    .admin-table{width:100%;border-collapse:collapse;font-size:12px}.admin-table th,.admin-table td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--line)}.admin-table th{color:var(--muted);font-weight:600}.admin-table td{color:#e4eaf4}.admin-table-wrap{overflow-x:auto}
+    .status{display:inline-block;border-radius:20px;padding:4px 8px;font-size:10px;background:#1b2b45;color:#9fc2ff;white-space:nowrap}.status.green{background:#12372e;color:#7ce1b9}.status.amber{background:#382d18;color:#f3d28c}
+    .admin-note{border:1px solid #6b5424;background:#2b2417;color:#f3d28c;border-radius:9px;padding:13px;font-size:12px;line-height:1.6;margin:15px 0}
+    .admin-search{background:#080b12;color:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;max-width:260px;width:100%}
+    @media(max-width:900px){.admin-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:650px){.admin-layout{grid-template-columns:1fr}.admin-side{position:static}.admin-side nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}.admin-side h3{margin:14px 0 7px}.admin-cards{grid-template-columns:1fr}.admin-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-kpi strong{font-size:22px}.admin-top{align-items:stretch}.admin-search{max-width:none}}
+  </style>
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+  <section class="admin-hero"><div class="wrap">
+    <p class="eyebrow">OJ SAMUEL MG · OPERATIONS</p>
+    <h1 style="font:700 clamp(32px,5vw,48px)/1.08 'Space Grotesk';margin:8px 0">Admin Command Centre</h1>
+    <p class="lead">A central workspace for platform operations, competitions, players, commercial partners and trust & safety.</p>
+    <div class="actions"><span class="tag green">ADMIN UI PREVIEW</span><span class="tag">Global operations</span></div>
+  </div></section>
+  <div class="wrap admin-layout">
+    <aside class="admin-side panel">
+      <h3>WORKSPACE</h3>
+      <nav>
+        <a class="active" href="#overview">▦ Overview</a><a href="#users">♙ Users & players</a><a href="#teams">♟ Teams</a><a href="#games">◎ Games</a><a href="#tournaments">🏆 Tournaments</a><a href="#matches">◷ Matches & referees</a><a href="#rankings">↗ Rankings</a><a href="#finance">＄ Finance & prizes</a><a href="#sponsors">◇ Sponsors & ads</a><a href="#newsroom">▤ Newsroom</a><a href="#community">☷ Community</a><a href="#support">✉ Support</a><a href="#security">⚿ Security & audit</a><a href="#settings">⚙ Settings</a>
+      </nav>
+      <p class="tiny muted" style="margin:16px 10px 4px">Staff access must be enforced by server-side permissions.</p>
+    </aside>
+    <div class="admin-main">
+      <div class="admin-top" id="overview"><div><p class="eyebrow" style="margin:0">PLATFORM OVERVIEW</p><h2 style="font:700 22px 'Space Grotesk';margin:5px 0">Operations snapshot</h2></div><input class="admin-search" id="module-search" type="search" placeholder="Find a module…" aria-label="Find an admin module"></div>
+      <div class="admin-kpis">
+        <div class="admin-kpi"><small>Registered players</small><strong>—</strong><em>Awaiting database</em></div>
+        <div class="admin-kpi"><small>Active tournaments</small><strong>—</strong><em>Awaiting database</em></div>
+        <div class="admin-kpi"><small>Pending match reviews</small><strong>—</strong><em>Awaiting referee data</em></div>
+        <div class="admin-kpi"><small>Open support tickets</small><strong>—</strong><em>Awaiting support data</em></div>
+      </div>
+      <div class="admin-note"><strong>Preview mode:</strong> This is the complete admin interface layout, not a live control panel yet. Live figures, account actions, payment operations and publishing require Supabase tables, secure server-side functions, role permissions and audit logging. No sample figures are presented as real data.</div>
+
+      <section class="admin-section" id="users"><h2>People & competition operations</h2><div class="admin-cards">
+        <article class="admin-module"><div class="admin-icon">♙</div><h3>User & player management</h3><p>Search accounts, review player profiles, verification status, country eligibility and account reports.</p><span class="status">User records · access review</span></article>
+        <article class="admin-module" id="teams"><div class="admin-icon">♟</div><h3>Teams & rosters</h3><p>Review team applications, roster changes, captain permissions, invitations and team disputes.</p><span class="status">Roster operations</span></article>
+        <article class="admin-module" id="games"><div class="admin-icon">◎</div><h3>Games & integrations</h3><p>Manage game catalogue, supported regions, publisher requirements, game rules and API connections.</p><span class="status">Catalogue management</span></article>
+        <article class="admin-module" id="tournaments"><div class="admin-icon">🏆</div><h3>Tournament management</h3><p>Create events, review rules, configure formats, registration windows, stages, brackets and eligibility.</p><span class="status green">Competition operations</span></article>
+        <article class="admin-module" id="matches"><div class="admin-icon">◷</div><h3>Matches & referee centre</h3><p>Assign officials, review evidence, verify submitted scores, handle disputes and record decisions.</p><span class="status">Match integrity</span></article>
+        <article class="admin-module" id="rankings"><div class="admin-icon">↗</div><h3>Rankings & seasons</h3><p>Manage game-specific rating rules, ranking seasons, corrections, regional boards and history.</p><span class="status">Ranking operations</span></article>
+      </div></section>
+
+      <section class="admin-section" id="finance"><h2>Finance & commercial</h2><div class="admin-cards">
+        <article class="admin-module"><div class="admin-icon">＄</div><h3>Payments & reconciliation</h3><p>Review provider payment references, failed transactions, refunds, reconciliation and finance reports.</p><span class="status amber">Restricted finance role</span></article>
+        <article class="admin-module"><div class="admin-icon">🏅</div><h3>Prize pool & payouts</h3><p>Review prize allocations, winner claims, payout approvals, tax records and payment status.</p><span class="status amber">Dual approval required</span></article>
+        <article class="admin-module" id="sponsors"><div class="admin-icon">◇</div><h3>Sponsors & advertising</h3><p>Approve sponsor assets, placements, campaign dates, regional targeting, impressions and clicks.</p><a class="btn" href="admin-sponsors.html">Open sponsor manager</a></article>
+      </div></section>
+
+      <section class="admin-section" id="newsroom"><h2>Content & community</h2><div class="admin-cards">
+        <article class="admin-module"><div class="admin-icon">▤</div><h3>Newsroom & publishing</h3><p>Manage drafts, editorial review, authors, categories, scheduled stories, corrections and media assets.</p><span class="status">Editorial workflow</span></article>
+        <article class="admin-module" id="community"><div class="admin-icon">☷</div><h3>Community moderation</h3><p>Review reports, comments, posts, blocks, sanctions, appeals and community guideline violations.</p><span class="status">Moderation queue</span></article>
+        <article class="admin-module" id="support"><div class="admin-icon">✉</div><h3>Customer support</h3><p>Handle player enquiries, account access cases, payment issues, tournament questions and escalations.</p><span class="status">Support workflow</span></article>
+      </div></section>
+
+      <section class="admin-section" id="security"><h2>Security & platform governance</h2><div class="admin-cards">
+        <article class="admin-module"><div class="admin-icon">⚿</div><h3>Security & risk operations</h3><p>Review suspicious activity alerts, duplicate-account signals, anti-cheat referrals and incident reports.</p><span class="status amber">Restricted access</span></article>
+        <article class="admin-module"><div class="admin-icon">▧</div><h3>Audit logs & staff actions</h3><p>Trace administrative changes, role updates, financial approvals, moderation decisions and access history.</p><span class="status">Append-only audit trail</span></article>
+        <article class="admin-module" id="settings"><div class="admin-icon">⚙</div><h3>Platform settings</h3><p>Configure public content, notification templates, feature flags, integrations and maintenance notices.</p><span class="status">Super-admin only</span></article>
+      </div></section>
+
+      <section class="admin-section"><h2>Recent operational activity</h2><div class="panel"><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Activity</th><th>Owner</th><th>Status</th><th>Time</th></tr></thead><tbody><tr><td colspan="4" class="muted">No activity records yet. Connect the audit log database to display verified events.</td></tr></tbody></table></div></div></section>
+      <div class="admin-note">Security requirement: never rely on hiding this page or its links as access control. Before launch, implement Supabase Auth, server-side role checks, Row Level Security, MFA for staff, least-privilege roles, audit logs and dual approval for sensitive financial actions.</div>
+    </div>
+  </div>
+</main>
+<footer id="site-footer"></footer>
+<script src="./app.js" defer></script>
+<script>
+  document.addEventListener('DOMContentLoaded',()=>{
+    const search=document.getElementById('module-search');
+    search?.addEventListener('input',()=>{
+      const q=search.value.trim().toLowerCase();
+      document.querySelectorAll('.admin-module').forEach(card=>{card.style.display=card.innerText.toLowerCase().includes(q)?'':'none'});
+      document.querySelectorAll('.admin-section').forEach(section=>{const cards=[...section.querySelectorAll('.admin-module')];if(cards.length)section.style.display=cards.some(c=>c.style.display!=='none')?'':'none'});
+    });
+    document.querySelectorAll('.admin-side a').forEach(link=>link.addEventListener('click',()=>{document.querySelectorAll('.admin-side a').forEach(a=>a.classList.remove('active'));link.classList.add('active')}));
+  });
+</script>
+</body>
+</html>
